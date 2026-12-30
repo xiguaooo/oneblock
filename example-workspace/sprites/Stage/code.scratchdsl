@@ -1,0 +1,4 @@
+@pos(0, 0)
+@event.when_green_flag() {
+    looks.switch_backdrop_to(backdrop=#BACKDROP:"backdrop1");
+}

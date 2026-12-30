@@ -1,0 +1,19 @@
+var score = 0;
+
+@pos(40, 40)
+@note("main loop")
+@event.when_green_flag() {
+    data.set_variable(variable=#VARIABLE:"score", value=~0);
+    control.repeat(~10) {
+        motion.move_steps(steps=~10);
+        control.if_then(condition=sensing.touching_object(object=#TOUCHINGOBJECTMENU:"_edge_")) {
+            motion.if_on_edge_bounce();
+        }
+    }
+    looks.say_for_secs(message=~"ready", secs=~1);
+}
+
+@pos(120, -40)
+@custom.define jump(num_str height = 12) warp {
+    motion.change_y_by(dy=%height);
+}

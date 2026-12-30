@@ -1,0 +1,7 @@
+{
+  "tokens": [
+    {"id": "dev-full", "token": "REPLACE_WITH_GENERATED_TOKEN", "scopes": ["read", "write", "diff"]},
+    {"id": "readonly", "token": "REPLACE_WITH_ANOTHER_TOKEN", "scopes": ["read"]}
+  ],
+  "allowed_origins": []
+}
