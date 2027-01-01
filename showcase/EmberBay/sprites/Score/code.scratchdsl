@@ -1,0 +1,1 @@
+@event.when_green_flag() {control.forever {looks.switch_costume(operator.join("n",score));}}

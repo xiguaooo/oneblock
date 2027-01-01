@@ -1,0 +1,30 @@
+@pos(40,40)
+@event.when_green_flag() {
+  data.set_variable("best",0);
+  data.list_clear("log");
+  custom.start();
+  control.forever {
+    control.if(operator.equals(state,1)) {
+      control.if(operator.or(operator.lt(lives,1),operator.gt(score,11))) {
+        data.set_variable("state",3);
+        data.list_add("log",score);
+        control.if(operator.gt(score,best)) {data.set_variable("best",score);}
+        event.broadcast("finished");
+      }
+    }
+  }
+}
+@pos(520,50)
+@custom.define start() warp {
+  data.change_variable_by("roundID",1);
+  data.set_variable("score",0);
+  data.set_variable("lives",3);
+  data.set_variable("state",1);
+  event.broadcast("launch");
+}
+@pos(540,330)
+@event.when_key_pressed("r") {custom.start();}
+@pos(540,450)
+@event.when_key_pressed("p") {
+  control.if(operator.lt(state,3)) {data.set_variable("state",operator.subtract(3,state));}
+}

@@ -1,4 +1,13 @@
 __pycache__/
+.tmp/
 *.pyc
-tokens.json
+*.sb3
 .oneblock/
+tokens.json
+out/
+!/showcase/EmberBay.sb3
+
+/showcase/rust/target/
+/showcase/java/*.class
+
+/showcase/python/vendor

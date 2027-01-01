@@ -1,0 +1,6 @@
+@pos(10,30)
+@event.when_broadcast_received("spark") {looks.say(operator.join("LIGHTS ",score));}
+@pos(10,190)
+@event.when_broadcast_received("damage") {looks.say(operator.join("HULL ",lives));}
+@pos(10,360)
+@event.when_broadcast_received("finished") {looks.say(operator.join("FINAL ",data.list_item("log","last")));}

@@ -1,0 +1,22 @@
+{
+  "name": "EmberBay",
+  "schema_version": "1.0.0",
+  "sprites": [
+    "Stage",
+    "Skipper",
+    "Drift",
+    "Score",
+    "Hearts",
+    "Signal",
+    "Logbook"
+  ],
+  "extensions": [
+    "pen"
+  ],
+  "monitors": [],
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "1.0.0",
+    "agent": "oneblock"
+  }
+}

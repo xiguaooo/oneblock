@@ -1,0 +1,59 @@
+{
+  "name": "Stage",
+  "isStage": true,
+  "blocks": {},
+  "variables": {
+    "score": [
+      "score",
+      0
+    ],
+    "lives": [
+      "lives",
+      3
+    ],
+    "state": [
+      "state",
+      1
+    ],
+    "roundID": [
+      "roundID",
+      0
+    ],
+    "best": [
+      "best",
+      0
+    ]
+  },
+  "lists": {
+    "log": [
+      "log",
+      []
+    ]
+  },
+  "broadcasts": {
+    "launch": "launch",
+    "spark": "spark",
+    "damage": "damage",
+    "finished": "finished"
+  },
+  "comments": {},
+  "costumes": [
+    {
+      "name": "Dusk",
+      "assetId": "4bb073216c2d1f4ab75bb740d96a5353",
+      "md5ext": "4bb073216c2d1f4ab75bb740d96a5353.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 240,
+      "rotationCenterY": 180
+    }
+  ],
+  "sounds": [],
+  "currentCostume": 0,
+  "volume": 100,
+  "layerOrder": 0,
+  "tempo": 60,
+  "videoTransparency": 50,
+  "videoState": "on",
+  "textToSpeechLanguage": null
+}

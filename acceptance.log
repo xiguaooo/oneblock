@@ -1,0 +1,74 @@
+v24.22.0
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+javac 21.0.13.1
+Python 3.13.16
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+test_lowering (tests.test_compile.Compile.test_lowering) ... ok
+test_memory_and_frame_behavior (tests.test_compile.Compile.test_memory_and_frame_behavior) ... ok
+test_programs (tests.test_compile.Compile.test_programs) ...   loops: Python == C++ == JS == Rust == Java == '6\n8\n4\n-4\n1\n2\n0\n-1\n100\n5\nNaN\n4\n'
+  strings: Python == C++ == JS == Rust == Java == 'hello false\n3\n鱼\n\ntrue\ntrue\nfalse\ntrue\nfalse\n-5\ntrue\n0.3333333333333333\n0.000001\n'
+  lists: Python == C++ == JS == Rust == Java == 'abc\naa\n\n2\ntrue\n2\naa b\n0\n'
+  warp: Python == C++ == JS == Rust == Java == '4\nparallel\n6\n'
+  broadcast: Python == C++ == JS == Rust == Java == 'second\nwaited\ndone\nend\n'
+  clone: Python == C++ == JS == Rust == Java == '12\n5\n'
+  ask: Python == C++ == JS == Rust == Java == 'Hello, Ada\n'
+  pen: Python == C++ == JS == Rust == Java == 'true\ntrue\n45\n'
+  motion: Python == C++ == JS == Rust == Java == 'true\n-90\n5\n2\n1\ntrue\n12\n'
+  looks_sound: Python == C++ == JS == Rust == Java == '115\ns\nt\nu\ntwo\n1\nb\nbg\nbg\n100\n100\n'
+  inputs: Python == C++ == JS == Rust == Java == '0\ntrue\n0\n0\ntrue\n8\ntester\ntrue\ntrue\nkey\nclick\nloud\n'
+  stage_click: Python == C++ == JS == Rust == Java == 'stage\nend\n'
+  recursive_warp: Python == C++ == JS == Rust == Java == '720\n'
+  clone_wave: Python == C++ == JS == Rust == Java == '12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\n12\n'
+  wait_chain: Python == C++ == JS == Rust == Java == 'leaf\ninner\nouter\nend\n'
+  list_coercion: Python == C++ == JS == Rust == Java == '1\n猫8\ntrue\n\n'
+  dynamic_event: Python == C++ == JS == Rust == Java == 'dispatch\nback\n'
+  reached DSL input coverage: 141 registered forms
+ok
+test_reference_table (tests.test_compile.Compile.test_reference_table) ... ok
+test_alpha_layers_effects (tests.test_pixels.Regression.test_alpha_layers_effects) ... ok
+test_ember_bay_playthrough (tests.test_pixels.Regression.test_ember_bay_playthrough) ... ok
+test_import_dynamic_menus_duplicate_definition_and_path (tests.test_pixels.Regression.test_import_dynamic_menus_duplicate_definition_and_path) ... ok
+test_real_30_second_heartbeat (tests.test_protocol.Heartbeat.test_real_30_second_heartbeat) ... heartbeat after 30.23s
+ok
+loopback HTTP+WS 127.0.0.1:49331
+test_c01_connected (tests.test_protocol.Protocol.test_c01_connected) ... ok
+test_c02_auth (tests.test_protocol.Protocol.test_c02_auth) ... ok
+test_c03_scopes (tests.test_protocol.Protocol.test_c03_scopes) ... ok
+test_c04_origin (tests.test_protocol.Protocol.test_c04_origin) ... ok
+test_c05_conflict (tests.test_protocol.Protocol.test_c05_conflict) ... ok
+test_c06_mismatch (tests.test_protocol.Protocol.test_c06_mismatch) ... ok
+test_c07_envelope (tests.test_protocol.Protocol.test_c07_envelope) ... ok
+test_c08_syntax (tests.test_protocol.Protocol.test_c08_syntax) ... ok
+test_c09_unknown (tests.test_protocol.Protocol.test_c09_unknown) ... ok
+test_c10_optimistic (tests.test_protocol.Protocol.test_c10_optimistic) ... ok
+test_c11_rollback (tests.test_protocol.Protocol.test_c11_rollback) ... ok
+test_c12_subscribe (tests.test_protocol.Protocol.test_c12_subscribe) ... ok
+test_c13_echo (tests.test_protocol.Protocol.test_c13_echo) ... ok
+test_c14_vm (tests.test_protocol.Protocol.test_c14_vm) ... ok
+test_d_assets_and_actions (tests.test_protocol.Protocol.test_d_assets_and_actions) ... ok
+test_e_auth_paths_limits (tests.test_protocol.Protocol.test_e_auth_paths_limits) ... ok
+test_f_idempotency_and_lock (tests.test_protocol.Protocol.test_f_idempotency_and_lock) ... ok
+test_g_vm_events_and_diff (tests.test_protocol.Protocol.test_g_vm_events_and_diff) ... ok
+test_h_approval (tests.test_protocol.Protocol.test_h_approval) ... ok
+test_i_reload_rollback_and_error (tests.test_protocol.Protocol.test_i_reload_rollback_and_error) ... 4108: ext_unknown
+ok
+test_j_reverse (tests.test_protocol.Protocol.test_j_reverse) ... ok
+test_k_no_project (tests.test_protocol.Protocol.test_k_no_project) ... ok
+test_l_real_fs_failure_and_protection (tests.test_protocol.Protocol.test_l_real_fs_failure_and_protection) ... ok
+test_m_concurrent_idempotency (tests.test_protocol.Protocol.test_m_concurrent_idempotency) ... ok
+test_n_ghost_cancel_and_warnings (tests.test_protocol.Protocol.test_n_ghost_cancel_and_warnings) ... ok
+test_z_all_actions (tests.test_protocol.Protocol.test_z_all_actions) ... 24/24 actions successful over HTTP
+ok
+test_edit_export (tests.test_roundtrip.Roundtrip.test_edit_export) ... ok
+test_errors_and_shadows (tests.test_roundtrip.Roundtrip.test_errors_and_shadows) ... ok
+test_scratchdsl_to_sb3 (tests.test_roundtrip.Roundtrip.test_scratchdsl_to_sb3) ... ok
+test_three_archives (tests.test_roundtrip.Roundtrip.test_three_archives) ...   sb3 #1: full JSON, assets, re-import, canonical IR and five players OK
+  sb3 #2: full JSON, assets, re-import, canonical IR and five players OK
+  sb3 #3: full JSON, assets, re-import, canonical IR and five players OK
+ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 421.157s
+
+OK

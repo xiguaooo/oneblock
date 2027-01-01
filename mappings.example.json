@@ -1,0 +1,5 @@
+{
+  "blue_say": {"map": "looks_say", "slots": {"MESSAGE": "TEXT"}},
+  "blue_try": {"kind": "try_status", "flag": "err"},
+  "native_trace": {"kind": "native", "bridge": "stdout"}
+}

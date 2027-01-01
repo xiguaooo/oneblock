@@ -1,0 +1,104 @@
+{
+  "name": "Drift",
+  "isStage": false,
+  "blocks": {},
+  "variables": {
+    "seq": [
+      "seq",
+      0
+    ],
+    "kind": [
+      "kind",
+      0
+    ],
+    "run": [
+      "run",
+      0
+    ],
+    "speed": [
+      "speed",
+      0
+    ]
+  },
+  "lists": {
+    "route": [
+      "route",
+      [
+        0,
+        -96,
+        114,
+        12,
+        144,
+        -132,
+        -90,
+        80,
+        162,
+        -156,
+        0,
+        76,
+        -92,
+        -148,
+        124,
+        48,
+        128,
+        -48,
+        -144,
+        0,
+        128,
+        -128,
+        76,
+        -30
+      ]
+    ]
+  },
+  "broadcasts": {},
+  "comments": {},
+  "costumes": [
+    {
+      "name": "lantern",
+      "assetId": "40b7dc5dd38b16b4c4c55118268f03c3",
+      "md5ext": "40b7dc5dd38b16b4c4c55118268f03c3.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 15,
+      "rotationCenterY": 17
+    },
+    {
+      "name": "mine",
+      "assetId": "8ddfc627a77f73f3b135ed054689a300",
+      "md5ext": "8ddfc627a77f73f3b135ed054689a300.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 15,
+      "rotationCenterY": 17
+    }
+  ],
+  "sounds": [
+    {
+      "name": "chime",
+      "assetId": "37a912fbfb6feffbf2cbad815806eb70",
+      "md5ext": "37a912fbfb6feffbf2cbad815806eb70.wav",
+      "dataFormat": "wav",
+      "rate": 22050,
+      "sampleCount": 5292
+    },
+    {
+      "name": "thud",
+      "assetId": "e9dc09439a305a0c2a72fe2fd7d869ee",
+      "md5ext": "e9dc09439a305a0c2a72fe2fd7d869ee.wav",
+      "dataFormat": "wav",
+      "rate": 22050,
+      "sampleCount": 6174
+    }
+  ],
+  "currentCostume": 0,
+  "volume": 100,
+  "layerOrder": 3,
+  "x": 0,
+  "y": 120,
+  "direction": 90,
+  "rotationStyle": "don't rotate",
+  "size": 100,
+  "visible": false,
+  "draggable": false
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+java=java
+if [ -x ../../.tmp/jdk/Contents/Home/bin/java ]; then java=../../.tmp/jdk/Contents/Home/bin/java; fi
+exec "$java" Main.java "$@"

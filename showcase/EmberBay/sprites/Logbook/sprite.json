@@ -1,0 +1,31 @@
+{
+  "name": "Logbook",
+  "isStage": false,
+  "blocks": {},
+  "variables": {},
+  "lists": {},
+  "broadcasts": {},
+  "comments": {},
+  "costumes": [
+    {
+      "name": "n0",
+      "assetId": "bfcc1d52584c39707d58101b967e5c6c",
+      "md5ext": "bfcc1d52584c39707d58101b967e5c6c.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 12,
+      "rotationCenterY": 7
+    }
+  ],
+  "sounds": [],
+  "currentCostume": 0,
+  "volume": 100,
+  "layerOrder": 1,
+  "x": 0,
+  "y": 0,
+  "direction": 90,
+  "rotationStyle": "all around",
+  "size": 100,
+  "visible": false,
+  "draggable": false
+}

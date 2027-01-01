@@ -1,0 +1,58 @@
+{
+  "name": "Hearts",
+  "isStage": false,
+  "blocks": {},
+  "variables": {},
+  "lists": {},
+  "broadcasts": {},
+  "comments": {},
+  "costumes": [
+    {
+      "name": "h0",
+      "assetId": "c41c78e983b9f813f301c6305fd8894a",
+      "md5ext": "c41c78e983b9f813f301c6305fd8894a.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 36,
+      "rotationCenterY": 9
+    },
+    {
+      "name": "h1",
+      "assetId": "9459f3af337acb57048b93063ef80687",
+      "md5ext": "9459f3af337acb57048b93063ef80687.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 36,
+      "rotationCenterY": 9
+    },
+    {
+      "name": "h2",
+      "assetId": "3ea9d024759a8e5a5fd48e518cbb8a70",
+      "md5ext": "3ea9d024759a8e5a5fd48e518cbb8a70.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 36,
+      "rotationCenterY": 9
+    },
+    {
+      "name": "h3",
+      "assetId": "5d6eb09c45b51fa8620d02b6008b9d16",
+      "md5ext": "5d6eb09c45b51fa8620d02b6008b9d16.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 36,
+      "rotationCenterY": 9
+    }
+  ],
+  "sounds": [],
+  "currentCostume": 0,
+  "volume": 100,
+  "layerOrder": 5,
+  "x": 155,
+  "y": 164,
+  "direction": 90,
+  "rotationStyle": "don't rotate",
+  "size": 100,
+  "visible": true,
+  "draggable": false
+}

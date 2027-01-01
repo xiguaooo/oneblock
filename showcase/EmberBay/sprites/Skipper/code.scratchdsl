@@ -1,0 +1,32 @@
+@pos(30,30)
+@event.when_broadcast_received("launch") {
+  control.stop("other scripts in sprite");
+  motion.go_to_xy(0,-108);
+  looks.clear_graphic_effects();
+  looks.switch_costume("sail0");
+  data.set_variable("age",0);
+  pen.clear();pen.set_color("#64dcd9");pen.set_size(2);
+  control.forever {
+    control.if(operator.equals(state,1)) {
+      data.change_variable_by("age",1);
+      control.if(operator.equals(operator.mod(age,9),0)) {looks.next_costume();}
+      control.if(operator.equals(operator.mod(age,24),0)) {pen.clear();}
+      pen.pen_down();
+      control.if(operator.or(sensing.key_pressed("left arrow"),sensing.key_pressed("a"))) {motion.change_x_by(-12);}
+      control.if(operator.or(sensing.key_pressed("right arrow"),sensing.key_pressed("d"))) {motion.change_x_by(12);}
+      control.if(sensing.mouse_down()) {motion.change_x_by(operator.divide(operator.subtract(sensing.mouse_x(),motion.x_position()),4));}
+      control.if(operator.gt(motion.x_position(),208)) {motion.set_x(208);}
+      control.if(operator.lt(motion.x_position(),-208)) {motion.set_x(-208);}
+      motion.set_y(operator.add(-108,operator.multiply(2,operator.math_op("sin",operator.multiply(age,13)))));
+      pen.pen_up();
+    }
+  }
+}
+@pos(630,30)
+@event.when_broadcast_received("damage") {
+  looks.set_effect("color",165);control.wait(0.2);looks.clear_graphic_effects();
+}
+@pos(630,220)
+@event.when_broadcast_received("spark") {
+  looks.set_effect("brightness",26);control.wait(0.16);looks.clear_graphic_effects();
+}
