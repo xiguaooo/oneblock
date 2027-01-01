@@ -1,0 +1,15 @@
+{
+  "name": "demo",
+  "schema_version": "1.0.0",
+  "sprites": [
+    "Stage",
+    "Hero"
+  ],
+  "extensions": [],
+  "monitors": [],
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "1.0.0",
+    "agent": "oneblock"
+  }
+}

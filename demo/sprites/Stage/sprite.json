@@ -1,0 +1,18 @@
+{
+  "name": "Stage",
+  "isStage": true,
+  "blocks": {},
+  "variables": {},
+  "lists": {},
+  "broadcasts": {},
+  "comments": {},
+  "costumes": [],
+  "sounds": [],
+  "currentCostume": 0,
+  "volume": 100,
+  "layerOrder": 0,
+  "tempo": 60,
+  "videoTransparency": 50,
+  "videoState": "on",
+  "textToSpeechLanguage": null
+}

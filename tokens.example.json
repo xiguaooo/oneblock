@@ -1,0 +1,10 @@
+{
+  "tokens": [
+    {"id": "operator", "token": "REPLACE_WITH_RANDOM_SECRET", "scopes": ["read", "write", "execute", "diff"]},
+    {"id": "reader", "token": "REPLACE_WITH_DIFFERENT_RANDOM_SECRET", "scopes": ["read"]}
+  ],
+  "allowed_origins": ["http://localhost:4333"],
+  "rate_limit": 60,
+  "approval_actions": ["checkpoint.rollback"],
+  "approval_timeout_ms": 60000
+}

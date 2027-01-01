@@ -1,0 +1,7 @@
+__pycache__/
+.tmp/
+*.pyc
+*.sb3
+.oneblock/
+tokens.json
+out/

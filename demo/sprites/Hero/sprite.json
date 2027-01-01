@@ -1,0 +1,21 @@
+{
+  "name": "Hero",
+  "isStage": false,
+  "blocks": {},
+  "variables": {},
+  "lists": {},
+  "broadcasts": {},
+  "comments": {},
+  "costumes": [],
+  "sounds": [],
+  "currentCostume": 0,
+  "volume": 100,
+  "layerOrder": 1,
+  "x": 0,
+  "y": 0,
+  "direction": 90,
+  "rotationStyle": "all around",
+  "size": 100,
+  "visible": true,
+  "draggable": false
+}

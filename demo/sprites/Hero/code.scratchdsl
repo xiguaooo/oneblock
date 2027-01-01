@@ -1,0 +1,9 @@
+@pos(40, 60)
+@event.when_green_flag() {
+  var score = 0;
+  control.repeat(~3) {
+    data.change_variable_by(variable=#VARIABLE:"score", value=~1);
+    motion.move_steps(steps=~10);
+  }
+  looks.say(msg=operator.join(s1=~"score: ", s2=#VARIABLE:"score"));
+}
