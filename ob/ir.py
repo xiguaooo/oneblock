@@ -231,7 +231,7 @@ class Parser:
                 self.err(4004, 'field requires a name')
             if isinstance(v, Node) and v.op == 'ref':
                 expected = {'@VARIABLE': 'VARIABLE', '@LIST': 'LIST', '@BROADCAST_OPTION': 'BROADCAST', 'COSTUME': 'COSTUME', 'SOUND_MENU': 'SOUND'}.get(slot)
-                if expected and expected != v.a[0]:
+                if expected and expected != v.a[0] and not (slot in ('COSTUME', 'SOUND_MENU') and v.a[0] in ('VARIABLE', 'LIST')):
                     self.err(4004, 'reference type mismatch')
             out[k] = v
         if len(out) != len(names):

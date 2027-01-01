@@ -1,0 +1,40 @@
+@pos(30,30)
+@event.when_broadcast_received("launch") {
+  control.if(operator.equals(run,0)) {
+    control.stop("other scripts in sprite");
+    looks.hide();data.set_variable("seq",0);
+    control.repeat_until(operator.equals(state,3)) {
+      control.wait_until(operator.not(operator.equals(state,2)));
+      data.change_variable_by("seq",1);
+      motion.go_to_xy(data.list_item("route",operator.add(1,operator.mod(operator.subtract(seq,1),data.list_length("route")))),124);
+      data.set_variable("kind",operator.equals(operator.mod(seq,4),3));
+      data.set_variable("speed",operator.add(4,operator.divide(score,5)));
+      control.create_clone("_myself_");
+      control.repeat(operator.subtract(21,operator.divide(score,2))) {control.wait_until(operator.not(operator.equals(state,2)));}
+    }
+  } else {control.delete_this_clone();}
+}
+@pos(640,30)
+@event.when_clone_start() {
+  data.set_variable("run",roundID);
+  control.if(kind) {looks.switch_costume("mine");} else {looks.switch_costume("lantern");}
+  looks.show();
+  control.repeat_until(operator.or(operator.lt(motion.y_position(),-135),operator.not(operator.equals(run,roundID)))) {
+    control.if(operator.equals(state,3)) {control.delete_this_clone();}
+    control.if(operator.equals(state,1)) {
+      motion.change_y_by(operator.subtract(0,speed));
+      control.if(sensing.touching("Skipper")) {
+        control.if(kind) {custom.hurt();} else {
+          data.change_variable_by("score",1);sound.start_sound("chime");event.broadcast("spark");
+        }
+        control.delete_this_clone();
+      }
+    }
+  }
+  control.if(operator.and(operator.equals(run,roundID),operator.not(kind))) {custom.hurt();}
+  control.delete_this_clone();
+}
+@pos(1200,30)
+@custom.define hurt() warp {
+  data.change_variable_by("lives",-1);sound.start_sound("thud");event.broadcast("damage");
+}

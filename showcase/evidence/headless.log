@@ -1,0 +1,41 @@
+EmberBay.sb3 | neutral input | 240 frames | stdout byte comparison
+[python]
+LIGHTS 1
+HULL 2
+LIGHTS 2
+HULL 1
+HULL 0
+FINAL 2
+
+[cpp]
+LIGHTS 1
+HULL 2
+LIGHTS 2
+HULL 1
+HULL 0
+FINAL 2
+
+[js]
+LIGHTS 1
+HULL 2
+LIGHTS 2
+HULL 1
+HULL 0
+FINAL 2
+
+[rust]
+LIGHTS 1
+HULL 2
+LIGHTS 2
+HULL 1
+HULL 0
+FINAL 2
+
+[java]
+LIGHTS 1
+HULL 2
+LIGHTS 2
+HULL 1
+HULL 0
+FINAL 2
+IDENTICAL

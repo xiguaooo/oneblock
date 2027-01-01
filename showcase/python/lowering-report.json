@@ -1,0 +1,13 @@
+{
+  "protocol_version": "1.0.0",
+  "compiler": "oneblock-cc",
+  "target": "python3-pygame",
+  "can_emit_output": true,
+  "summary": {
+    "block": 0,
+    "lower": 0,
+    "stub": 0,
+    "bridge": 0
+  },
+  "diagnostics": []
+}

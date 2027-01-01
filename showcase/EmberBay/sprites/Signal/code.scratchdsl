@@ -1,0 +1,16 @@
+@pos(30,30)
+@event.when_broadcast_received("launch") {
+  control.stop("other scripts in sprite");looks.hide();looks.switch_costume("LIGHTS AHOY");looks.show();
+  control.repeat(35) {}
+  looks.hide();
+  control.forever {
+    control.if(operator.equals(state,2)) {looks.switch_costume("PAUSED");looks.show();} else {
+      control.if(operator.equals(state,1)) {looks.hide();}
+    }
+  }
+}
+@pos(500,30)
+@event.when_broadcast_received("finished") {
+  control.if(operator.gt(score,11)) {looks.switch_costume("BAY ALIGHT");} else {looks.switch_costume("LOST AT SEA");}
+  looks.show();
+}

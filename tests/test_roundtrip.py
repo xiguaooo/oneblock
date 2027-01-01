@@ -82,7 +82,7 @@ class Roundtrip(unittest.TestCase):
                 if case == 3:
                     self.assertIn('@raw("lab_unknown"', first)
                     compile_run(src, d, [], 'tail\n', warning='4108: lab_unknown')
-                print(f'  sb3 #{case}: full JSON, assets, re-import, canonical IR and both executables OK', flush=True)
+                print(f'  sb3 #{case}: full JSON, assets, re-import, canonical IR and five players OK', flush=True)
 
     def test_edit_export(self):
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as tmp:

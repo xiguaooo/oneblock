@@ -1,0 +1,70 @@
+[python]
+sound started= True
+frame=60 fps=26.39 audio=(22050, -16, 2)
+sound started= True
+LIGHTS 1
+HULL 2
+exit 0 seconds 10.7
+
+[cpp]
+INFO: DISPLAY: Device initialized successfully
+INFO: AUDIO: Device initialized successfully
+sound started=1
+LIGHTS 1
+frame=60 fps=26.532 audio=1
+sound started=1
+HULL 2
+INFO: AUDIO: Device closed successfully
+INFO: Window closed successfully
+exit 0 seconds 8.4
+
+[js]
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autopla
+console input frame=6 keys=1 mouse=false x=0
+console WebAudio running duration=0.24
+console LIGHTS 1
+console frame=60 fps=30.00
+headed 161.0.8219.4 frame 60 elapsed 1.83
+console input frame=44 keys=1 mouse=false x=-12
+console input frame=45 keys=1 mouse=false x=-24
+console input frame=46 keys=1 mouse=false x=-36
+console input frame=47 keys=1 mouse=false x=-48
+console input frame=48 keys=1 mouse=false x=-60
+console input frame=49 keys=1 mouse=false x=-72
+console input frame=50 keys=1 mouse=false x=-84
+console input frame=51 keys=1 mouse=false x=-96
+console input frame=52 keys=1 mouse=false x=-108
+console input frame=53 keys=1 mouse=false x=-120
+console input frame=54 keys=0 mouse=true x=-54.09433276193444
+console input frame=55 keys=0 mouse=true x=-4.665082333385271
+console WebAudio running duration=0.24
+console LIGHTS 1
+console input frame=56 keys=0 mouse=true x=32.40685548802661
+console input frame=57 keys=0 mouse=true x=60.21080885408551
+console input frame=58 keys=0 mouse=true x=81.06377387862969
+console input frame=59 keys=0 mouse=true x=96.70349764703784
+console frame=60 fps=29.99
+console input frame=60 keys=0 mouse=true x=108.43329047334393
+console input frame=61 keys=0 mouse=true x=117.23063509307352
+console input frame=62 keys=0 mouse=true x=123.82864355787069
+console input frame=63 keys=0 mouse=true x=128.7771499064686
+console input frame=64 keys=0 mouse=true x=132.48852966791702
+console input frame=65 keys=0 mouse=true x=135.27206448900333
+
+[rust]
+INFO: DISPLAY: Device initialized successfully
+INFO: AUDIO: Device initialized successfully
+sound started=1
+LIGHTS 1
+frame=60 fps=26.3512 audio=1
+sound started=1
+HULL 2
+INFO: AUDIO: Device closed successfully
+INFO: Window closed successfully
+exit 0 seconds 5.04
+
+[java]
+LIGHTS 1
+frame=60 fps=9.248244926380348 sounds=1
+HULL 2
+exit 0 seconds 16.38

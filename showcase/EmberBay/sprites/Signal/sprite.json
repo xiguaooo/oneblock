@@ -1,0 +1,58 @@
+{
+  "name": "Signal",
+  "isStage": false,
+  "blocks": {},
+  "variables": {},
+  "lists": {},
+  "broadcasts": {},
+  "comments": {},
+  "costumes": [
+    {
+      "name": "LIGHTS AHOY",
+      "assetId": "3d3c0e82ffd32277cee0300e401177ad",
+      "md5ext": "3d3c0e82ffd32277cee0300e401177ad.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 139,
+      "rotationCenterY": 31
+    },
+    {
+      "name": "PAUSED",
+      "assetId": "4c9ef595a94735bdc2dd53da770d7ceb",
+      "md5ext": "4c9ef595a94735bdc2dd53da770d7ceb.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 139,
+      "rotationCenterY": 31
+    },
+    {
+      "name": "BAY ALIGHT",
+      "assetId": "8ff920ffc270f369a90bc6cf592a40bc",
+      "md5ext": "8ff920ffc270f369a90bc6cf592a40bc.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 139,
+      "rotationCenterY": 31
+    },
+    {
+      "name": "LOST AT SEA",
+      "assetId": "7d97568cf67cf63d9e5d6f50ca788e3b",
+      "md5ext": "7d97568cf67cf63d9e5d6f50ca788e3b.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 139,
+      "rotationCenterY": 31
+    }
+  ],
+  "sounds": [],
+  "currentCostume": 0,
+  "volume": 100,
+  "layerOrder": 6,
+  "x": 0,
+  "y": 74,
+  "direction": 90,
+  "rotationStyle": "don't rotate",
+  "size": 100,
+  "visible": false,
+  "draggable": false
+}

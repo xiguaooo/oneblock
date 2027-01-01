@@ -1,25 +1,37 @@
+v24.22.0
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+javac 21.0.13.1
 Python 3.13.16
 Apple clang version 17.0.0 (clang-1700.0.13.5)
 test_lowering (tests.test_compile.Compile.test_lowering) ... ok
 test_memory_and_frame_behavior (tests.test_compile.Compile.test_memory_and_frame_behavior) ... ok
-test_programs (tests.test_compile.Compile.test_programs) ...   loops: Python == g++ == '6\n8\n4\n-4\n1\n2\n0\n-1\n100\n5\nNaN\n4\n'
-  strings: Python == g++ == 'hello false\n3\n鱼\n\ntrue\ntrue\nfalse\ntrue\nfalse\n-5\ntrue\n0.3333333333333333\n0.000001\n'
-  lists: Python == g++ == 'abc\naa\n\n2\ntrue\n2\naa b\n0\n'
-  warp: Python == g++ == '4\nparallel\n6\n'
-  broadcast: Python == g++ == 'second\nwaited\ndone\nend\n'
-  clone: Python == g++ == '12\n5\n'
-  ask: Python == g++ == 'Hello, Ada\n'
-  pen: Python == g++ == 'true\ntrue\n45\n'
-  motion: Python == g++ == 'true\n-90\n5\n2\n1\ntrue\n12\n'
-  looks_sound: Python == g++ == '115\ns\nt\nu\ntwo\n1\nb\nbg\nbg\n100\n100\n'
-  inputs: Python == g++ == '0\ntrue\n0\n0\ntrue\n8\ntester\ntrue\ntrue\nkey\nclick\nloud\n'
-  stage_click: Python == g++ == 'stage\nend\n'
+test_programs (tests.test_compile.Compile.test_programs) ...   loops: Python == C++ == JS == Rust == Java == '6\n8\n4\n-4\n1\n2\n0\n-1\n100\n5\nNaN\n4\n'
+  strings: Python == C++ == JS == Rust == Java == 'hello false\n3\n鱼\n\ntrue\ntrue\nfalse\ntrue\nfalse\n-5\ntrue\n0.3333333333333333\n0.000001\n'
+  lists: Python == C++ == JS == Rust == Java == 'abc\naa\n\n2\ntrue\n2\naa b\n0\n'
+  warp: Python == C++ == JS == Rust == Java == '4\nparallel\n6\n'
+  broadcast: Python == C++ == JS == Rust == Java == 'second\nwaited\ndone\nend\n'
+  clone: Python == C++ == JS == Rust == Java == '12\n5\n'
+  ask: Python == C++ == JS == Rust == Java == 'Hello, Ada\n'
+  pen: Python == C++ == JS == Rust == Java == 'true\ntrue\n45\n'
+  motion: Python == C++ == JS == Rust == Java == 'true\n-90\n5\n2\n1\ntrue\n12\n'
+  looks_sound: Python == C++ == JS == Rust == Java == '115\ns\nt\nu\ntwo\n1\nb\nbg\nbg\n100\n100\n'
+  inputs: Python == C++ == JS == Rust == Java == '0\ntrue\n0\n0\ntrue\n8\ntester\ntrue\ntrue\nkey\nclick\nloud\n'
+  stage_click: Python == C++ == JS == Rust == Java == 'stage\nend\n'
+  recursive_warp: Python == C++ == JS == Rust == Java == '720\n'
+  clone_wave: Python == C++ == JS == Rust == Java == '12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\n12\n'
+  wait_chain: Python == C++ == JS == Rust == Java == 'leaf\ninner\nouter\nend\n'
+  list_coercion: Python == C++ == JS == Rust == Java == '1\n猫8\ntrue\n\n'
+  dynamic_event: Python == C++ == JS == Rust == Java == 'dispatch\nback\n'
   reached DSL input coverage: 141 registered forms
 ok
 test_reference_table (tests.test_compile.Compile.test_reference_table) ... ok
-test_real_30_second_heartbeat (tests.test_protocol.Heartbeat.test_real_30_second_heartbeat) ... heartbeat after 30.13s
+test_alpha_layers_effects (tests.test_pixels.Regression.test_alpha_layers_effects) ... ok
+test_ember_bay_playthrough (tests.test_pixels.Regression.test_ember_bay_playthrough) ... ok
+test_import_dynamic_menus_duplicate_definition_and_path (tests.test_pixels.Regression.test_import_dynamic_menus_duplicate_definition_and_path) ... ok
+test_real_30_second_heartbeat (tests.test_protocol.Heartbeat.test_real_30_second_heartbeat) ... heartbeat after 30.23s
 ok
-loopback HTTP+WS 127.0.0.1:55952
+loopback HTTP+WS 127.0.0.1:49331
 test_c01_connected (tests.test_protocol.Protocol.test_c01_connected) ... ok
 test_c02_auth (tests.test_protocol.Protocol.test_c02_auth) ... ok
 test_c03_scopes (tests.test_protocol.Protocol.test_c03_scopes) ... ok
@@ -51,12 +63,12 @@ ok
 test_edit_export (tests.test_roundtrip.Roundtrip.test_edit_export) ... ok
 test_errors_and_shadows (tests.test_roundtrip.Roundtrip.test_errors_and_shadows) ... ok
 test_scratchdsl_to_sb3 (tests.test_roundtrip.Roundtrip.test_scratchdsl_to_sb3) ... ok
-test_three_archives (tests.test_roundtrip.Roundtrip.test_three_archives) ...   sb3 #1: full JSON, assets, re-import, canonical IR and both executables OK
-  sb3 #2: full JSON, assets, re-import, canonical IR and both executables OK
-  sb3 #3: full JSON, assets, re-import, canonical IR and both executables OK
+test_three_archives (tests.test_roundtrip.Roundtrip.test_three_archives) ...   sb3 #1: full JSON, assets, re-import, canonical IR and five players OK
+  sb3 #2: full JSON, assets, re-import, canonical IR and five players OK
+  sb3 #3: full JSON, assets, re-import, canonical IR and five players OK
 ok
 
 ----------------------------------------------------------------------
-Ran 35 tests in 85.860s
+Ran 38 tests in 421.157s
 
 OK

@@ -1,0 +1,45 @@
+{
+  "name": "Skipper",
+  "isStage": false,
+  "blocks": {},
+  "variables": {
+    "age": [
+      "age",
+      0
+    ]
+  },
+  "lists": {},
+  "broadcasts": {},
+  "comments": {},
+  "costumes": [
+    {
+      "name": "sail0",
+      "assetId": "241fc54f3f2530a83f2717891e226ff0",
+      "md5ext": "241fc54f3f2530a83f2717891e226ff0.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 32,
+      "rotationCenterY": 22
+    },
+    {
+      "name": "sail1",
+      "assetId": "f27b89dfbd3442dfecfa7bac5972e2ab",
+      "md5ext": "f27b89dfbd3442dfecfa7bac5972e2ab.png",
+      "dataFormat": "png",
+      "bitmapResolution": 1,
+      "rotationCenterX": 32,
+      "rotationCenterY": 22
+    }
+  ],
+  "sounds": [],
+  "currentCostume": 0,
+  "volume": 100,
+  "layerOrder": 2,
+  "x": 0,
+  "y": -108,
+  "direction": 90,
+  "rotationStyle": "don't rotate",
+  "size": 100,
+  "visible": true,
+  "draggable": false
+}

@@ -1,102 +1,61 @@
-# 验收报告 · OneBlock v1.0.0
+# OneBlock 第二轮验收 · Ember Bay
 
-**自动验收：`./run-tests` 返回 0；35 项通过，0 失败、0 跳过，85.860 秒。** 这是本工作区实测的 headless 结果，不是对图形、设备或所有 Scratch 工程的兼容性认证。原始合并输出另存 [acceptance.log](acceptance.log)。
+[立即试玩与操作](showcase/README.md) · [五端同帧](showcase/evidence/comparison.png) · [无窗实录](showcase/evidence/headless.log) · [完整验收日志](acceptance.log)
 
-## 证据与判定
+## 自动验收
 
-|验收项|实际执行|结果|
-|---|---|---|
-|C-01–C-14|`tests/test_protocol.py` 逐项复现 `dev/conformance.md`：真实 HTTP 与独立实现握手/掩码、碎片、Ping/Pong、Close 的 WS 客户端。全权限与只读令牌均启用。没有安装 pytest、httpx、websockets，未直接执行文档的第三方库版本。|14/14 通过，首帧 seq=1，另测真实心跳 30.13 秒。|
-|动作、安全、事件|24 项都有成功 RPC；逐 scope 负例、WS 4001–4003、2006/403、双上传/下载、请求大小、限流、echo、订阅、审批三种裁决、反向 WS 双头、VM 广播变量和错误。|通过。事件按表 15 项，含错误和断开；4108 stderr 来自故意使用的未映射块。|
-|并发/恢复|4 请求并发同键只建一个检查点；跨 Host 非阻塞锁 5001、5002 版本、VM 重载被禁用 I/O 阻断后原盘/原 VM 保留；临时目录插入真实符号链接使恢复失败，断言 5005 和后续拒写。|通过。补全在写锁持有时仍可返回；取消路径用已置位的取消信号验证。|
-|往返|3 份独立组装 zip，完整 project.json 比较、二进制内容比较、再次导入、格式化幂等、两端执行。样例含 shadow 4–13、舞台全局量/列表、广播、坐标、监视器、`%s/%b/warp`、背景/造型共用资产、WAV、未知扩展、额外字段。另做同构改写与从零生成。|通过。改写 9→11 仍保留 primitive 6、原块 ID 和过程 mutation。|
-|编译|12 个带固定预期的程序分别产生独立 Python、C++ 工程，实际执行 `g++ -std=c++17 -DOB_HEADLESS ...` 并运行二进制；对 stdout 做全字符串比较（包括空行、换行、Unicode）。|12/12 两端与预期相同。参考表去重后 124 项；121 个非过程形式加 20 个 pen/music 形式全部出现在测试输入，过程由 SB3 及 warp 另测。输入覆盖不代表所有参数与视觉结果已验证。|
-|降级|未映射块 4108 的报告和运行时 stderr；对两后端检查 4101/4102/4103/4106 同时阻断、退出 2，空输出目录中只有报告；数值/嵌套/错误旗标 4104/4105/4107、显式 stdout BRIDGE 和普通清单映射。|通过。没有调用外部模型、网络服务或硬件。|
+- 修改前 `./run-tests`：35 项 OK，98.163 s。扩展五端后第一次全套 35 项 OK，474.450 s。独立 `python3.13 -m unittest -v tests.test_pixels`：3 项 OK，39.550 s。新增测试纳入 `./run-tests` 后：**38 项通过，421.157 秒，0 失败、0 跳过**。
+- 测试程序从同一 IR 或 sb3 发出五份工程，逐端执行并各自与预先写好的 stdout 完整比较。原 12 例 + 递归嵌套 warp、12 克隆逆序删除、三层等待链、混合类型列表、动态广播 5 例；另有像素例（透明、遮挡、双色、七项特效）、动态菜单/目录别名/重复定义往返和键鼠通关、暂停、失败重开。35 项旧测试的名称没有替代新用例计数。真实 30 秒心跳仍运行。
+- 基线和五端对照确实执行了 `g++ -std=c++17 -DOB_HEADLESS`、`cargo build --locked --offline --no-default-features`、`javac`、`java`、`node`、Python。`run-tests` 检查工具链，任何缺失或子进程失败都会报错，不跳过。macOS x86_64：Python 3.13.16、Apple Clang 17、Node v24.22.0、Rust 1.100.0、Cargo 1.100.0、Temurin javac 21.0.13.1。无窗逐帧使用虚拟 30 Hz；`say/think` 打印行。
 
-## 默认端口独立进程复查
+|目标|执行核心 / 窗口|注册表范围|声音路径|
+|---|---|---|---|
+|Python|独立 Python VM，pygame|124 核心 + pen 13、music 7|mixer + PCM|
+|C++|C++17 OBValue，Raylib 5.5|同上|Raylib + PCM|
+|JS|JavaScript VM，Canvas；Node 无窗|同上|WebAudio，仅窗口|
+|Rust|Rust CLI、帧循环和键鼠；静态链接 C++ VM 与 Raylib|同上，共享原生语义|共用 Raylib，非纯 Rust|
+|Java|JDK 单文件，Swing / Java2D|同上|Java Sound，仅窗口|
 
-另从 `demo` 导出 SB3、导入临时工作区、启动 `python3.13 -m ob.server --workspace <临时工作区>`，在 8765 用随机令牌通过 HTTP 读取版本、启停、查询变量，随后 SIGINT 停止服务；再分别从该 SB3 生成和运行 Python 及 C++。以下为实际输出，最后两行分别来自 Python 和原生程序：
+124 指 121 个注册形式与 3 个过程结构；测试输入命中 141 个注册形式，不等价于每种参数、每个外设或所有项目均完全支持。未知扩展 4108 明示，不声称已实现。五端均保持 BLOCK 退出 2、只有报告。五个游戏报告均为零诊断。
 
-```text
-OneBlock listening on 127.0.0.1:8765
-get_version {'protocol_version': '1.0.0', 'implementation': {'name': 'oneblock-full', 'version': '1.0.0', 'mode': 'headless'}}
-vm.start {'running': True, 'turbo_mode': False}
-vm.get_variables {'variables': {'score': 3.0}, 'lists': {}}
-vm.stop {'running': False}
-score: 3
-score: 3
-```
+## 图形实机证据
 
-## 未完成、降级和未验证项
+`./showcase/build.sh` 从 `showcase/EmberBay` 导出 `.sb3` 后统一从 sb3 调用五次 oneblock-cc。实测 `python3 main.py`（系统 3.9.6）、`./game`、Cargo 生成的 debug 可执行文件、`java Main`（先 javac）、有头 Playwright Chromium 161 的本地 `index.html`。Mac 默认 Java 启动器没有 JRE，原 Chromium 启动器指向不存在的目录；改用项目内 Temurin 与 Playwright 浏览器。pygame 2.6.1 经 `python3 -m pip install --target .tmp/py39 pygame==2.6.1`，3.13 的图像和测试包安装到 `.tmp/packages`；Raylib 5.5 从上游 tag 5.5 源码 `make -C .tmp/raylib-5.5/src -j4 PLATFORM=PLATFORM_DESKTOP RAYLIB_LIBTYPE=STATIC` 构建，在 Rust 目录保留头、静态库和许可证。未改系统安装。
 
-- 本机 Python 3.13.16，系统 `python3` 为 3.9.6；使用 `g++` 命令实际编译，其驱动为 Apple Clang 17.0.0，不是另装的 GNU GCC。未在其他编译器或操作系统上复验。
-- **本机缺 pygame 和 Raylib，未验证窗口、GPU、实机按键鼠标、声卡输出，也未编译非 OB_HEADLESS 分支。** 生成物包含 GUI 路径。Python 安装 `python3.13 -m pip install pygame==2.6.1`。Raylib 5.5 可用 `cmake -S "$RAYLIB_55_SOURCE" -B out/raylib-build -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX="$PWD/out/raylib"`，再 `cmake --build out/raylib-build && cmake --install out/raylib-build`。设置 `PKG_CONFIG_PATH` 后 `make -C out/cpp gui`，见 [README](README.md)。
-- **尚非逐像素/逐采样等价**：包围盒与代表色碰撞、部分图形效果、独立音色合成、输入响度而非麦克风采集。宿主 VM 没有窗口或单独的答题 RPC；交互问答在两个生成物中提供。无云变量同步或硬件驱动。远程 wss 与重连抖动未做外网测试。仅 stdout 有显式原生桥接契约。
-- 无编辑往返保留源图；大范围改变栈结构后重新生成的块 ID、阴影细节和注释关联不保证不变。工作区恢复针对运行中的写事务，不提供断电后自动恢复。未知或被阻断扩展不算作可运行实现。所有列出的自动验收项无未通过项目。
+窗口启动后读取各渲染表面第 60 帧；不是把 headless 输出拼成假截图。运行 `tests/window_macos.py` 、`tests/window_browser.py`、`tests/compare_showcase.py`（需先完成编译、装 Playwright 和 `PLAYWRIGHT_BROWSERS_PATH`、设置项目内 Python 包路径）。证据见 [窗口日志](showcase/evidence/windows.log)、[RGB 对比](showcase/evidence/pixel-diff.log)。下表只计收到的键鼠事件和声音 API 正回执；派发而未收到是未确认。退出列是进程正常结束/浏览器关闭，含测试定帧退出，不代表每个关闭快捷键已验证。FPS 是开场取样，受并行编译与首次初始化影响，不代表稳定帧率。
 
-## `./run-tests` 完整实录
+|端|实测 FPS|键盘|鼠标|声音 API|退出|与 Python 不同的像素数|
+|---|---:|---|---|---|---|---:|
+|python|26.39|未确认|未确认|已记录|已记录|0|
+|cpp|26.53|未确认|未确认|已记录|已记录|325|
+|js|30.00|已记录|已记录|已记录|已记录|343|
+|rust|26.35|未确认|未确认|已记录|已记录|325|
+|java|9.25|未确认|未确认|已记录|已记录|343|
 
-```text
-Python 3.13.16
-Apple clang version 17.0.0 (clang-1700.0.13.5)
-test_lowering (tests.test_compile.Compile.test_lowering) ... ok
-test_memory_and_frame_behavior (tests.test_compile.Compile.test_memory_and_frame_behavior) ... ok
-test_programs (tests.test_compile.Compile.test_programs) ...   loops: Python == g++ == '6\n8\n4\n-4\n1\n2\n0\n-1\n100\n5\nNaN\n4\n'
-  strings: Python == g++ == 'hello false\n3\n鱼\n\ntrue\ntrue\nfalse\ntrue\nfalse\n-5\ntrue\n0.3333333333333333\n0.000001\n'
-  lists: Python == g++ == 'abc\naa\n\n2\ntrue\n2\naa b\n0\n'
-  warp: Python == g++ == '4\nparallel\n6\n'
-  broadcast: Python == g++ == 'second\nwaited\ndone\nend\n'
-  clone: Python == g++ == '12\n5\n'
-  ask: Python == g++ == 'Hello, Ada\n'
-  pen: Python == g++ == 'true\ntrue\n45\n'
-  motion: Python == g++ == 'true\n-90\n5\n2\n1\ntrue\n12\n'
-  looks_sound: Python == g++ == '115\ns\nt\nu\ntwo\n1\nb\nbg\nbg\n100\n100\n'
-  inputs: Python == g++ == '0\ntrue\n0\n0\ntrue\n8\ntester\ntrue\ntrue\nkey\nclick\nloud\n'
-  stage_click: Python == g++ == 'stage\nend\n'
-  reached DSL input coverage: 141 registered forms
-ok
-test_reference_table (tests.test_compile.Compile.test_reference_table) ... ok
-test_real_30_second_heartbeat (tests.test_protocol.Heartbeat.test_real_30_second_heartbeat) ... heartbeat after 30.13s
-ok
-loopback HTTP+WS 127.0.0.1:55952
-test_c01_connected (tests.test_protocol.Protocol.test_c01_connected) ... ok
-test_c02_auth (tests.test_protocol.Protocol.test_c02_auth) ... ok
-test_c03_scopes (tests.test_protocol.Protocol.test_c03_scopes) ... ok
-test_c04_origin (tests.test_protocol.Protocol.test_c04_origin) ... ok
-test_c05_conflict (tests.test_protocol.Protocol.test_c05_conflict) ... ok
-test_c06_mismatch (tests.test_protocol.Protocol.test_c06_mismatch) ... ok
-test_c07_envelope (tests.test_protocol.Protocol.test_c07_envelope) ... ok
-test_c08_syntax (tests.test_protocol.Protocol.test_c08_syntax) ... ok
-test_c09_unknown (tests.test_protocol.Protocol.test_c09_unknown) ... ok
-test_c10_optimistic (tests.test_protocol.Protocol.test_c10_optimistic) ... ok
-test_c11_rollback (tests.test_protocol.Protocol.test_c11_rollback) ... ok
-test_c12_subscribe (tests.test_protocol.Protocol.test_c12_subscribe) ... ok
-test_c13_echo (tests.test_protocol.Protocol.test_c13_echo) ... ok
-test_c14_vm (tests.test_protocol.Protocol.test_c14_vm) ... ok
-test_d_assets_and_actions (tests.test_protocol.Protocol.test_d_assets_and_actions) ... ok
-test_e_auth_paths_limits (tests.test_protocol.Protocol.test_e_auth_paths_limits) ... ok
-test_f_idempotency_and_lock (tests.test_protocol.Protocol.test_f_idempotency_and_lock) ... ok
-test_g_vm_events_and_diff (tests.test_protocol.Protocol.test_g_vm_events_and_diff) ... ok
-test_h_approval (tests.test_protocol.Protocol.test_h_approval) ... ok
-test_i_reload_rollback_and_error (tests.test_protocol.Protocol.test_i_reload_rollback_and_error) ... 4108: ext_unknown
-ok
-test_j_reverse (tests.test_protocol.Protocol.test_j_reverse) ... ok
-test_k_no_project (tests.test_protocol.Protocol.test_k_no_project) ... ok
-test_l_real_fs_failure_and_protection (tests.test_protocol.Protocol.test_l_real_fs_failure_and_protection) ... ok
-test_m_concurrent_idempotency (tests.test_protocol.Protocol.test_m_concurrent_idempotency) ... ok
-test_n_ghost_cancel_and_warnings (tests.test_protocol.Protocol.test_n_ghost_cancel_and_warnings) ... ok
-test_z_all_actions (tests.test_protocol.Protocol.test_z_all_actions) ... 24/24 actions successful over HTTP
-ok
-test_edit_export (tests.test_roundtrip.Roundtrip.test_edit_export) ... ok
-test_errors_and_shadows (tests.test_roundtrip.Roundtrip.test_errors_and_shadows) ... ok
-test_scratchdsl_to_sb3 (tests.test_roundtrip.Roundtrip.test_scratchdsl_to_sb3) ... ok
-test_three_archives (tests.test_roundtrip.Roundtrip.test_three_archives) ...   sb3 #1: full JSON, assets, re-import, canonical IR and both executables OK
-  sb3 #2: full JSON, assets, re-import, canonical IR and both executables OK
-  sb3 #3: full JSON, assets, re-import, canonical IR and both executables OK
-ok
+- [Python](showcase/evidence/python.png)、[C++](showcase/evidence/cpp.png)、[JS](showcase/evidence/js.png)、[Rust](showcase/evidence/rust.png)、[Java](showcase/evidence/java.png) 均为 480×360 游戏区。Web 另存 [浏览器页面](showcase/evidence/browser.png) 与 [输入后页面](showcase/evidence/browser-input.png)。无操作 240 帧五端均打印 LIGHTS 1、HULL 2、LIGHTS 2、HULL 1、HULL 0、FINAL 2。
+- 坐标：中心 (240,180)，Y 轴翻转；第一轮交换后取 Raylib 帧发现两个落物差 4px（正好一步），改用当前帧在交换前刷新批次后截取。图层：先舞台、笔迹/图章，再角色按层稳定排序；相同层点击顺序、复杂遮罩未穷举。画笔：线段距离用于碰色，绘制端有端帽、宽度和抗锯齿差。文字：示例 HUD 为同一套像素图，普通问答和气泡依赖各自字体。音色：同一 WAV，不同混音器重采样和声道；浏览器受用户手势限制，Java 标准库不保证 MP3。未用麦克风或扬声器回录，没有听感断言。
+- alpha/颜色按舞台像素、旋转中心、缩放、镜像、图层、笔迹合成。ghost 改透明度，brightness 改通道，color 转 HSV，fisheye / whirl 做径向逆采样，pixelate 量化，mosaic 重复 UV；均是离散近似，不是 Scratch GPU 位级复刻。颜色比较用精确 RGB 而非 GPU 容差；极暗色、亚像素边缘、半透明舍入、SVG 字体、超大素材和复杂笔迹仍有差异或性能风险。边缘反弹修正按宽高。空造型沿用简化默认形状。
 
-----------------------------------------------------------------------
-Ran 35 tests in 85.860s
+## 真实项目（独立于合成测试）
 
-OK
-```
+`python3.13 -m tests.real_projects` 使用 `../fixtures`，逐个 import → export，比较完整 project.json 对象和按成员名索引的全部资源内容摘要；再逐端 emit、构建与运行 **3 帧**。不传播样本、不保存作品 stdout 明文，记录 [逐端 JSONL](showcase/evidence/fixtures.jsonl) 的摘要、退出码、降级、扩展、监视器、注释、云标记、mutation 与媒体统计。15/15 已记录，15 份 JSON 和全部资产一致，75/75 次无窗进程返回 0，其中 75 次没有 4108 以外的 stderr。
+
+|工程|往返|4108 数（Python 报告）|退出码 Python / C++ / JS / Rust / Java|
+|---|---|---:|---|
+|(Mobile support) PvZ Scratch edition.sb3|一致|148|0 / 0 / 0 / 0 / 0|
+|3D fps test early release (1).sb3|一致|187|0 / 0 / 0 / 0 / 0|
+|3Dword .sb3|一致|4|0 / 0 / 0 / 0 / 0|
+|Empty Lunar 3D Engine v2.1.1.sb3|一致|120|0 / 0 / 0 / 0 / 0|
+|FPS test #1   (Big Modeling Update too).sb3|一致|279|0 / 0 / 0 / 0 / 0|
+|Factory Building 3D.sb3|一致|375|0 / 0 / 0 / 0 / 0|
+|Grand Theft Auto III - Beta v1.6.sb3|一致|331|0 / 0 / 0 / 0 / 0|
+|Ice Mage.sb3|一致|0|0 / 0 / 0 / 0 / 0|
+|Minecraft V6.sb3|一致|100|0 / 0 / 0 / 0 / 0|
+|Online☁️.sb3|一致|0|0 / 0 / 0 / 0 / 0|
+|Raytraced Minecraft (3D).sb3|一致|140|0 / 0 / 0 / 0 / 0|
+|Scratch Flight Simulator X - A 3D Flight Simulator.sb3|一致|12|0 / 0 / 0 / 0 / 0|
+|Shock wave.sb3|一致|3|0 / 0 / 0 / 0 / 0|
+|shockwave2-overhaul-release3.sb3|一致|7|0 / 0 / 0 / 0 / 0|
+|元气骑士The Soul Knight.sb3|一致|114|0 / 0 / 0 / 0 / 0|
+
+† 表示有 4108 以外的 stderr。**退出码 0 仅指短帧冒烟，没有证明整局可用**。4108 包括无法执行的扩展或游离块及其子块。没有联网同步云变量、加载扩展 URL、验证所有音轨或实测原版编辑器重建。修复了动态造型/声音引用、路径分隔符角色名、重复过程原型及零尺寸 SVG；回归见 `tests/test_pixels.py`。已知限制与范围详见 [决策](DECISIONS.md)。

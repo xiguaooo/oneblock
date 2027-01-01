@@ -1,6 +1,10 @@
 # OneBlock Full · v1.0.0
 
-本地协议宿主、Scratch 3 工程编解码器、双目标 `oneblock-cc` 和轻量 VM。Python 3.10+；宿主、编译器、测试客户端和无窗生成物不需要 pip 包。C++ 目标需要带 C++17 标准库和浮点 `to_chars` 的 `g++`。所有命令在 `oneblock-full/` 下执行，本机手动命令用 `python3.13`，其他机器可换成符合版本要求的 `python3`。
+本地协议宿主、Scratch 3 工程编解码器、五目标 `oneblock-cc` 和轻量 VM。Python 3.10+；编译器和宿主处理图片需 `python3.13 -m pip install -r requirements.txt`。五端无窗播放器不依赖图形包。C++ 目标需要带 C++17 标准库和浮点 `to_chars` 的 `g++`。所有命令在 `oneblock/` 下执行，本机手动命令用 `python3.13`，其他机器可换成符合版本要求的 `python3`。
+
+## 直接玩 [Ember Bay · 灯火湾](showcase/README.md)
+
+双击 `showcase/js/index.html` 即可离线游玩；←/→ 接金灯、躲红雷，P 暂停，R 重试。另有 pygame、Raylib、Cargo 与 Swing 版本。[同帧对照](showcase/evidence/comparison.png) · [可编辑积木](showcase/EmberBay/sprites) · [sb3](showcase/EmberBay.sb3)。
 
 ## 验收
 
@@ -8,7 +12,7 @@
 ./run-tests
 ```
 
-脚本选择合适的 Python、在工作区生成临时工程、监听临时回环端口、检查真实 30 秒心跳，反复调用 `g++`，分别运行两端并与固定预期比较。无需预先启动服务或下载素材。可设 `PYTHON=/path/to/python3`。详见 [验收记录](REPORT.md)、[开工审计](AUDIT.md)、[决策记录](DECISIONS.md)。
+脚本选择合适的 Python、在工作区生成临时工程、监听临时回环端口、检查真实 30 秒心跳，调用 `g++`、Node 18+、Cargo/Rust 和 JDK 17+，分别运行五端并与固定预期比较。无需预先启动服务或下载素材。可设 `PYTHON=/path/to/python3`。详见 [验收记录](REPORT.md)、[开工审计](AUDIT.md)、[决策记录](DECISIONS.md)。
 
 ## 工作区和 SB3
 
@@ -80,29 +84,30 @@ g++ -std=c++17 -DOB_HEADLESS out/cpp/main.cpp -o out/cpp/game
 out/cpp/game --frames 90
 ```
 
-两个示例均输出 `score: 3`。两端无窗以虚拟 30 Hz 执行（默认 900 帧），支持重复传 `--answer Ada`、`--key a`，以及 `--mouse 12 6 1`、`--loudness 8`、`OB_USERNAME`。问答未预置时无窗从 stdin 读一行。`say`/`think` 每次向 stdout 输出一行，未映射指令诊断走 stderr。Python 产物含独立 `runtime.py` 和 `program.json`，C++ 将指令、资源引用及过程表编进可执行文件，运行无需 Python。保留工程的相对 `assets/` 路径。
+两个示例均输出 `score: 3`。五端无窗以虚拟 30 Hz 执行（默认 900 帧），支持重复传 `--answer Ada`、`--key a`，以及 `--mouse 12 6 1`、`--loudness 8`、`OB_USERNAME`。问答未预置时无窗从 stdin 读一行。`say`/`think` 每次向 stdout 输出一行，未映射指令诊断走 stderr。Python 产物含独立 `runtime.py` 和 `program.json`，C++ 将指令与资源引用保存在 `program.ob`，运行无需 Python。保留工程的相对 `assets/` 路径。
 
-**图形模式在本机未验证。** Python 产物按以下方式安装固定版 pygame 后运行。Raylib 使用本机已有的 5.5 源码目录从源码安装，或使用相同版本的系统包；需要 CMake、C++ 工具链、图形/音频开发库和 `pkg-config`。Raylib 构建需启用所用素材格式，尤其 SVG。
+新增三端与原目标共用源、报告和选项：
 
 ```sh
-python3.13 -m pip install -r out/py/requirements.txt
-python3.13 out/py/main.py
-cmake -S "$RAYLIB_55_SOURCE" -B out/raylib-build -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX="$PWD/out/raylib"
-cmake --build out/raylib-build && cmake --install out/raylib-build
-export PKG_CONFIG_PATH="$PWD/out/raylib/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
-make -C out/cpp gui
-out/cpp/game
+python3.13 oneblock-cc demo -t js -o out/js
+node out/js/main.js --frames 90
+python3.13 oneblock-cc demo -t rust -o out/rust
+cargo run --manifest-path out/rust/Cargo.toml --locked --no-default-features -- --headless --frames 90
+python3.13 oneblock-cc demo -t java -o out/java
+(cd out/java && java Main.java --headless --frames 90)
 ```
+
+C++ 请在产物旁生成可执行文件，保留 `program.ob` 和 `assets`；Rust 窗口构建需 `RAYLIB_DIR`（含 Raylib 5.5 的 raylib.h 和 libraylib.a），Java 仅需 JDK。全部图形构建与启动方式见 [展示说明](showcase/README.md)。
 
 `lowering-report.json` 的 `summary`、`diagnostics` 与 `can_emit_output` 是门禁依据。用独立空目录接收每次构建；BLOCK 退出 2、只写报告，不会清理旧目录中以前的产物。未知扩展会得到显式 4108；要映射到已实现积木，用 `--manifest mappings.example.json`，其中 `slots` 是 Scratch 目标槽 → 源参数。只有 `--native` 加上明确的 `stdout` 契约才启用该本地桥接。没有文件、串口、动态代码或网络执行器。清单示例见 [mappings.example.json](mappings.example.json)。
 
 |覆盖|实现和验证边界|
 |---|---|
-|运动、外观、声音、事件、控制、侦测、运算、变量、列表|对照 [124 项核心表](tests/reference-opcodes.txt)，121 条命令/帽子/汇报形式，另 3 项是自制积木结构；12 个合成程序覆盖全部注册形式，固定输出比较及部分内部状态断言，不等同于测试了每一种参数组合。|
+|运动、外观、声音、事件、控制、侦测、运算、变量、列表|对照 [124 项核心表](tests/reference-opcodes.txt)，121 条命令/帽子/汇报形式，另 3 项是自制积木结构；17 个固定预期程序覆盖全部注册形式，固定输出比较及部分内部状态断言，不等同于测试了每一种参数组合。|
 |过程、调度、克隆、广播|自制积木、参数栈、warp、每帧让出、广播等待、克隆独立局部状态。协议 VM 复用 Python 字节码引擎。|
 |pen / music|笔迹、图章快照、颜色/宽度、速度、乐器和鼓点 PCM 合成。无窗验证笔迹、PCM 和音频生命周期，不断言扬声器输出。|
 |其他扩展|TTS、翻译、视频、硬件和第三方未映射块走 4108；危险构造 4101–4103、未授权原生 I/O 4106 阻断；精度、深度、状态旗标 4104/4105/4107 明示改写。|
 
 ### 已知限制
 
-这是轻量运行时，不是完整 Scratch 编辑器或逐像素复刻。碰撞用造型包围盒，颜色检测用造型代表色及笔迹包围区域；旋转中心、透明像素、图层混色没有逐像素求交。图形特效保留参数，但两种绘制器没有等价实现所有着色器。乐器为本地合成而非 Scratch 音色库；响度由输入值驱动，不读真实麦克风。协议 VM 无交互式问答 UI，生成物可在窗口或 stdin 回答。云变量保留标记及本地值，不连接云服务。处理目标为常规 Scratch 3 项目，不承诺接受损坏 zip、非常规路径或平台私有资源格式；结构重建后不能保证旧块 ID、未暴露的影子及注释绑定完全不变。检查点为内存整树快照，非掉电恢复日志。更详细的验收范围见 [REPORT.md](REPORT.md)。
+这是轻量运行时，不是完整 Scratch 编辑器。碰撞与颜色使用造型像素、笔迹和图层合成；七项特效为 CPU 近似，旋转、边缘、音色、字体等并非逐位相同。无云变量联网、硬件驱动或麦克风采样。宿主协议 VM 不提供交互答题 UI。未知扩展显式 4108。真实样本、截图、命令和未验证项参见 [验收报告](REPORT.md)。

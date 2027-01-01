@@ -29,8 +29,8 @@ def layout(root):
         safe(root, path).mkdir(parents=True, exist_ok=True)
 
 
-def put_sprite(root, t, src):
-    p = safe(root, 'sprites', namecheck(t['name']))
+def put_sprite(root, t, src, directory=None):
+    p = safe(root, 'sprites', namecheck(directory or t['name']))
     p.mkdir(parents=True, exist_ok=False)
     save(p / 'sprite.json', t)
     atomic(p / 'code.scratchdsl', src.encode())
@@ -59,7 +59,7 @@ def read_project(root, override=None):
     for name in sprite_names(root):
         d = safe(root, 'sprites', name)
         t = load(safe(d, 'sprite.json'))
-        require(t['name'] == name, 5003, 'inconsistent target name')
+        require(t['name'] == meta.get('_display_names', {}).get(name, name), 5003, 'inconsistent target name')
         t.setdefault('isStage', t.pop('is_stage', False))
         t.setdefault('blocks', {})
         src = override[1] if override and override[0] == name else safe(d, 'code.scratchdsl').read_bytes().decode()
@@ -187,6 +187,7 @@ class Decoder:
 
     def scripts(self):
         out = []
+        defined = set()
         for bid, b in self.g.items():
             if not isinstance(b, dict) or not b.get('topLevel'):
                 continue
@@ -194,6 +195,11 @@ class Decoder:
             op = b['opcode']
             if op == 'procedures_definition' or (op in OPS and OPS[op].kind == 'hat'):
                 n = self.block(bid)
+                if n.op == 'def':
+                    # TurboWarp may retain an extra disconnected definition.
+                    while n.a[0] in defined:
+                        n.a[0] += '_duplicate'
+                    defined.add(n.a[0])
                 n.body = self.chain(b.get('next'))
             else:
                 n = Node(op, raw=b)
@@ -210,13 +216,18 @@ def from_sb3(file, root):
         targets = obj.pop('targets')
         names = []
         decoded = []
+        display = {}
         for t in targets:
-            name = namecheck(t['name'])
+            try:
+                name = namecheck(t['name'])
+            except Error:
+                name = 'sprite_' + sha(t['name'].encode())[:16]
+                display[name] = t['name']
             require(name.casefold() not in names, 3002, 'duplicate sprite')
             names.append(name.casefold())
             src = render(Decoder(t).scripts())
             require(render(parse(src, obj.get('extensions', []), False)) == src, 4001, 'unstable IR')
-            decoded.append((t, src))
+            decoded.append((t, src, name))
         files = {}
         for i in z.infolist():
             if i.filename == 'project.json' or i.is_dir():
@@ -233,10 +244,10 @@ def from_sb3(file, root):
         layout(root)
         for name, data in files.items():
             atomic(safe(root, 'assets', name), data)
-        for t, src in decoded:
-            put_sprite(root, t, src)
-        saved = {k: obj[k] for k in ('sprites', 'name', 'schema_version') if k in obj}
-        obj.update(name=file.stem, schema_version='1.0.0', sprites=[t['name'] for t in targets], _sb3_fields=saved)
+        for t, src, name in decoded:
+            put_sprite(root, t, src, name)
+        saved = {k: obj[k] for k in ('sprites', 'name', 'schema_version', '_display_names') if k in obj}
+        obj.update(name=file.stem, schema_version='1.0.0', sprites=[d[2] for d in decoded], _display_names=display, _sb3_fields=saved)
         save(root / 'project.json', obj)
 
 
@@ -468,7 +479,7 @@ class Encoder:
 def to_sb3(root, dest):
     meta, ts = read_project(root)
     stage = next((t for t, _ in ts if t['isStage']))
-    for k in ('name', 'schema_version', 'sprites'):
+    for k in ('name', 'schema_version', 'sprites', '_display_names'):
         meta.pop(k, None)
     meta.update(meta.pop('_sb3_fields', {}))
     meta['targets'] = []

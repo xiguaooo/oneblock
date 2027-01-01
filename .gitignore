@@ -5,3 +5,9 @@ __pycache__/
 .oneblock/
 tokens.json
 out/
+!/showcase/EmberBay.sb3
+
+/showcase/rust/target/
+/showcase/java/*.class
+
+/showcase/python/vendor
